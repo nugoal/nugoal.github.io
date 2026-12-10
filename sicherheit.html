@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sicherheit – NuGoal</title>
+  <link rel="icon" href="assets/img/favicon.ico">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./"><img src="assets/img/logo.png" alt=""><span>NuGoal</span></a>
+      <nav class="main-nav"><a href="./#funktionen">Funktionen</a><a href="installation.html">Installation</a><a href="sicherheit.html">Sicherheit</a><a href="https://github.com/nugoal/nugoal">Quellcode</a></nav>
+    </div>
+  </header>
+
+    <main class="wrap about">
+    <div class="block">
+      <h2 class="fade">Ehrlich gesagt</h2>
+      <p class="lead fade">NuGoal ist ein privates, nichtkommerzielles Projekt. Ein Prüfsiegel oder eine Freigabe von Google kann ich dir nicht zeigen. Was ich dir zeigen kann: den Quellcode, was die App tut und was sie nicht tut.</p>
+    </div>
+
+    <div class="block">
+      <div class="tiles">
+        <div class="tile fade" style="--i:0"><strong>Deine Daten bleiben bei dir</strong><span>Kein Konto, kein Server von mir. Alles liegt auf deinem Gerät.</span></div>
+        <div class="tile fade" style="--i:1"><strong>Keine Werbung, kein Tracking</strong><span>Es sind keine Werbe- oder Analysebibliotheken eingebunden.</span></div>
+        <div class="tile fade" style="--i:2"><strong>Der Quellcode liegt offen auf GitHub</strong><span>Jeder kann nachsehen, was die App tut: <a href="https://github.com/nugoal/nugoal">github.com/nugoal/nugoal</a></span></div>
+        <div class="tile fade" style="--i:3"><strong>Immer derselbe Schlüssel</strong><span>Jede Version ist mit demselben Schlüssel signiert. Android installiert ein Update nur, wenn er passt.<span class="sha-line" id="sha-line" hidden> Prüfsumme (SHA-256) der aktuellen Version:<code class="sha" id="sha"></code></span></span></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="fade">Wohin NuGoal Verbindung aufnimmt</h2>
+      <div class="tile wide fade"><ul class="plain">
+        <li>Zu deinem eigenen KI-Anbieter, wenn du Essen beschreibst.</li>
+        <li>Zu deinem eigenen Google Drive, nur wenn du Backups dorthin einschaltest.</li>
+        <li>Zu Google Forms, nur wenn du Feedback sendest.</li>
+        <li>Zu dieser Website und GitHub, um nach Updates zu suchen.</li>
+        <li>Zur Garmin-Connect-App auf deinem Handy, nur mit dem Watchface.</li>
+      </ul></div>
+    </div>
+
+    <div class="block">
+      <h2 class="fade">Berechtigungen und wofür</h2>
+      <div class="tile wide fade"><ul class="plain">
+        <li><b>Internet:</b> KI, Backups, Feedback und Updates.</li>
+        <li><b>Kamera:</b> Fotos von deinem Essen.</li>
+        <li><b>Benachrichtigungen:</b> Erinnerungen und Update-Hinweise.</li>
+        <li><b>Vibration:</b> Rückmeldung beim Tippen.</li>
+        <li><b>Start nach Neustart:</b> Erinnerungen und Backups neu planen.</li>
+        <li><b>Netzwerkstatus:</b> prüfen, ob gerade eine Internetverbindung besteht.</li>
+        <li><b>Fingerabdruck:</b> App-Sperre.</li>
+        <li><b>Apps installieren:</b> nur Updates von NuGoal selbst.</li>
+      </ul></div>
+    </div>
+
+    <div class="block">
+      <div class="tiles">
+        <div class="tile wide fade" style="--i:0"><strong>Warum warnt Google Play Protect?</strong><span>Play Protect stuft NuGoal als schädlich ein, vermutlich weil sie nicht von einem verifizierten Entwickler stammt. Dass die Meldung kommt, ist auch in Ordnung. Sicher ist die App trotzdem, der Quellcode bleibt offen einsehbar.</span></div>
+        <div class="tile wide fade" style="--i:1"><strong>Warum nicht im Play Store?</strong><span>Private Entwickler müssen vorher 25 $ zahlen und die App 14 Tage lang mit mindestens 12 Testern prüfen lassen. Für ein Ein-Personen-Projekt ohne Einnahmen ist das nicht machbar.</span></div>
+        <div class="tile wide fade" style="--i:2"><strong>Warum ist sie kostenlos?</strong><span>NuGoal ist aus einer persönlichen Motivation entstanden und bleibt kostenlos. Sie in den Google Play Store zu bringen, kostet durch eine lange, aufwendige Testphase viel Zeit und auch Geld. Wer also die Entwicklung und diesen Schritt unterstützen möchte, kann das freiwillig in der App tun.</span></div>
+      </div>
+    </div>
+
+    <div class="block about-end fade">
+      <a class="button button-download" href="https://github.com/nugoal/nugoal.github.io/releases/latest/download/NuGoal.apk" download><span class="dl-icon"><img src="assets/img/android.svg" alt=""></span><span class="dl-text">NuGoal herunterladen</span></a>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <div class="links"><a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></div>
+  </footer>
+  <div class="fade-floor"></div>
+  <a class="scroll-hint" href="#" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a>
+  <script src="assets/js/fade.js"></script>
+  <script>
+    fetch('version.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (v) {
+      if (!v || !v.sha256) return;
+      document.getElementById('sha').textContent = v.sha256 + ' (Version ' + v.versionName + ')';
+      document.getElementById('sha-line').hidden = false;
+    }).catch(function () {});
+  </script>
+</body>
+</html>
